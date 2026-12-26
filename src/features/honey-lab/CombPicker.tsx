@@ -27,7 +27,6 @@ export function CombPicker({ varieties, selectedSlug, harvesting, onPick, regist
               type="button"
               onClick={() => onPick(variety.slug)}
               aria-pressed={selected}
-              aria-label={`Harvest ${variety.name}`}
               disabled={harvesting}
               className={cn(
                 "group flex w-full flex-col items-center gap-3 rounded-3xl border p-3 text-center transition-all duration-500 sm:p-6",

@@ -14,6 +14,6 @@ export function uniqueClientIp(): Record<string, string> {
 }
 
 export async function harvest(page: Page, varietyName: string): Promise<void> {
-  await page.getByRole("button", { name: `Harvest ${varietyName}` }).click();
+  await page.getByRole("button", { name: new RegExp(`^${varietyName.replace(" Honey", "")}(\\s|$)`) }).click();
   await page.getByText(`${varietyName} is ready.`).waitFor({ timeout: 15_000 });
 }

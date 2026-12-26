@@ -94,7 +94,11 @@ export function DraggableJar({ size, variety, ready, registerJar }: DraggableJar
         variant={ready ? "primary" : "secondary"}
         disabled={!ready}
         onClick={add}
-        aria-label={ready ? `Add ${name} to your hive` : `Harvest a honeycomb first to fill the ${size.label} jar`}
+        aria-label={
+          ready
+            ? `${justAdded ? "Added" : "Add to hive"}: ${name}`
+            : `Add to hive: harvest a honeycomb first to fill the ${size.label} jar`
+        }
         className="w-full max-w-40 px-3"
       >
         {justAdded ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
