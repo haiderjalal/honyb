@@ -52,7 +52,7 @@ export function Hero() {
       <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
         <div className="relative z-10 flex flex-col items-start gap-7">
           <p
-            className="hero-reveal flex items-center gap-3 rounded-full border border-gold-400/30 bg-forest-900/60 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-gold-300 uppercase backdrop-blur"
+            className="hero-reveal flex items-center gap-3 rounded-2xl border border-gold-400/30 bg-forest-900/60 px-4 py-1.5 text-xs leading-relaxed font-semibold tracking-[0.25em] text-gold-300 uppercase backdrop-blur sm:rounded-full"
             style={reveal(0)}
           >
             <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400 shadow-[0_0_12px_#f6bd3c]" />
