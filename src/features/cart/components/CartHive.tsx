@@ -35,7 +35,8 @@ export function CartHive() {
     hasHydrated && count > 0 ? `Open your hive, ${count} ${count === 1 ? "jar" : "jars"}` : "Open your hive (cart)";
 
   return (
-    <div className="pointer-events-none fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6">
+    // On phones the header's cart button is the single entry point, so the floating hive stays off the content.
+    <div className="pointer-events-none fixed right-4 bottom-4 z-40 hidden sm:right-6 sm:bottom-6 sm:block">
       <AnimatePresence>
         {isDragging ? (
           <m.p
