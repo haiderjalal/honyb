@@ -10,6 +10,12 @@ const ROOT = process.cwd();
 
 type HeaderRules = { source: string; headers: { key: string; value: string }[] }[];
 
+// Read `default` through `unknown` so the typing does not depend on how the build environment resolves the config module.
+async function loadNextConfig(): Promise<NextConfig> {
+  const configModule = (await import("../../next.config")) as unknown as { default: NextConfig };
+  return configModule.default;
+}
+
 async function loadHeaderRules(config: NextConfig): Promise<HeaderRules> {
   if (!config.headers) throw new Error("next.config.ts must define headers()");
   return (await config.headers()) as HeaderRules;
@@ -26,7 +32,7 @@ describe("security headers", () => {
   });
 
   it("applies the core headers to every route", async () => {
-    const { default: config } = await import("../../next.config");
+    const config = await loadNextConfig();
     const rules = await loadHeaderRules(config);
 
     expect(headerValue(rules, "/:path*", "X-Frame-Options")).toBe("DENY");
@@ -36,7 +42,7 @@ describe("security headers", () => {
   });
 
   it("forbids framing, plugin content and foreign script sources in the content security policy", async () => {
-    const { default: config } = await import("../../next.config");
+    const config = await loadNextConfig();
     const policy = headerValue(await loadHeaderRules(config), "/:path*", "Content-Security-Policy") ?? "";
 
     expect(policy).toContain("default-src 'self'");
@@ -49,21 +55,21 @@ describe("security headers", () => {
   it("allows eval only in development, and upgrades insecure requests in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.resetModules();
-    const { default: production } = await import("../../next.config");
+    const production = await loadNextConfig();
     const productionPolicy = headerValue(await loadHeaderRules(production), "/:path*", "Content-Security-Policy") ?? "";
     expect(productionPolicy).not.toContain("unsafe-eval");
     expect(productionPolicy).toContain("upgrade-insecure-requests");
 
     vi.stubEnv("NODE_ENV", "development");
     vi.resetModules();
-    const { default: development } = await import("../../next.config");
+    const development = await loadNextConfig();
     const developmentPolicy =
       headerValue(await loadHeaderRules(development), "/:path*", "Content-Security-Policy") ?? "";
     expect(developmentPolicy).toContain("'unsafe-eval'");
   });
 
   it("keeps private pages out of shared caches and search engines", async () => {
-    const { default: config } = await import("../../next.config");
+    const config = await loadNextConfig();
     const rules = await loadHeaderRules(config);
 
     for (const source of ["/admin/:path*", "/membership/account/:path*"]) {
