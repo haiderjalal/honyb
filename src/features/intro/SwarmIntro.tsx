@@ -89,7 +89,7 @@ export function SwarmIntro() {
       <button
         type="button"
         onClick={skip}
-        className="absolute right-5 bottom-5 rounded-full border border-cream-50/25 bg-forest-950/50 px-5 py-2.5 text-sm text-cream-100 backdrop-blur transition-colors hover:border-gold-300 hover:text-gold-300"
+        className="absolute right-5 bottom-5 min-h-11 rounded-full bg-gold-400 px-6 py-2.5 text-sm font-semibold text-forest-950 shadow-lg transition-colors hover:bg-gold-300 focus-visible:outline-offset-4"
       >
         Skip intro
       </button>

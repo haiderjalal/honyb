@@ -156,7 +156,11 @@ export function HoneyLab({ varieties, sizes }: HoneyLabProps) {
         }}
       />
 
-      <p className="mt-10 min-h-7 text-center text-cream-300" aria-live="polite" id={`${SECTION_IDS.lab}-status`}>
+      <p
+        className="mt-10 min-h-7 text-center text-lg font-medium text-gold-200"
+        aria-live="polite"
+        id={`${SECTION_IDS.lab}-status`}
+      >
         {STATUS[phase](statusName)}
       </p>
 

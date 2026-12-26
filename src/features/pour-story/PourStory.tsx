@@ -76,8 +76,8 @@ export function PourStory({ varieties, sizes }: PourStoryProps) {
       aria-labelledby="pour-title"
       data-pause-offscreen
       // Rendering is skipped until the section nears the viewport; its height is explicit so nothing shifts.
-      className={cn("defer-render relative", reduceMotion ? "py-24" : "h-[420vh]")}
-      style={{ ...honeyStyle(variety.palette), "--defer-height": "420vh" } as CSSProperties}
+      className={cn("defer-render relative", reduceMotion ? "py-24" : "h-[320vh]")}
+      style={{ ...honeyStyle(variety.palette), "--defer-height": "320vh" } as CSSProperties}
     >
       <div className={cn("flex flex-col justify-center overflow-hidden", !reduceMotion && "sticky top-0 h-svh pt-18")}>
         <Container className="grid items-center gap-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-10">
@@ -124,6 +124,11 @@ export function PourStory({ varieties, sizes }: PourStoryProps) {
                   </li>
                 ))}
               </ol>
+            ) : null}
+            {!reduceMotion ? (
+              <p className="text-sm text-cream-300">
+                {stage < count - 1 ? "Keep scrolling to pour the next jar." : "All the jars are poured."}
+              </p>
             ) : null}
           </div>
 
