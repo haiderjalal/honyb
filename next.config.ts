@@ -52,6 +52,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "motion"],
+    // Run PostCSS/Tailwind loaders in worker threads. The default child processes connect over loopback TCP,
+    // which the Hostinger build sandbox blocks (ECONNREFUSED 127.0.0.1).
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
   turbopack: {
     rules: {
