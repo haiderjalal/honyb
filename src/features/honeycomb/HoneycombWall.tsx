@@ -45,7 +45,13 @@ export function HoneycombWall({ entries }: HoneycombWallProps): JSX.Element {
           description="Every customer who joins the family adds a cell to our honeycomb. Be part of it."
         />
 
-        <div className="mt-12 overflow-x-auto rounded-3xl border border-cream-50/10 bg-forest-900/50 p-4 sm:p-8">
+        {/* Focusable so keyboard users can scroll the wide grid on phones. */}
+        <div
+          role="region"
+          aria-label="Our honeycomb family, scrollable"
+          tabIndex={0}
+          className="mt-12 overflow-x-auto rounded-3xl border border-cream-50/10 bg-forest-900/50 p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300 sm:p-8"
+        >
           <svg
             viewBox={`0 0 ${layout.width} ${layout.height}`}
             role="img"

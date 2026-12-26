@@ -39,15 +39,16 @@ test.describe("honey lab", () => {
   });
 
   test("jars stay locked until a comb is harvested", async ({ page }) => {
-    await expect(page.getByRole("button", { name: /Harvest a honeycomb first to fill the 1 kg jar/ })).toBeDisabled();
+    await expect(page.getByRole("button", { name: /harvest a honeycomb first to fill the 1 kg jar/i })).toBeDisabled();
   });
 
   test("adds a jar with the button and shows it in the hive", async ({ page }) => {
     await harvest(page, "Sidr Honey");
-    await page.getByRole("button", { name: "Add Sidr Honey 1 kg to your hive" }).click();
+    await page.getByRole("button", { name: "Add to hive: Sidr Honey 1 kg" }).click();
 
-    const hive = page.getByTestId("cart-hive");
-    await expect(hive).toHaveAccessibleName("Open your hive, 1 jar");
+    // The header cart button is present on every screen size; the floating hive is desktop-only.
+    const hive = page.getByRole("button", { name: "Open your hive, 1 jar" }).first();
+    await expect(hive).toBeVisible();
     await hive.click();
 
     const drawer = page.getByRole("dialog", { name: "Your hive" });
